@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cursos Online - Primus UB</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #141414;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .header {
+            padding: 15px 0;
+            background: rgba(20, 20, 20, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .header.scrolled {
+            background: #141414;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #e50914;
+            text-decoration: none;
+            line-height: 1.3;
+            text-align: center;
+        }
+        
+        .hero {
+            padding: 120px 0 50px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            margin-top: 0;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #b3b3b3;
+            max-width: 700px;
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #e5e5e5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .course-card {
+            background: #1f1f1f;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .course-card:active {
+            transform: scale(0.98);
+        }
+        
+        @media (hover: hover) {
+            .course-card:hover {
+                transform: scale(1.05);
+                box-shadow: 0 10px 40px rgba(229, 9, 20, 0.3);
+            }
+        }
+        
+        .course-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .course-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #10b981;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+        
+        .course-content {
+            padding: 25px;
+        }
+        
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #fff;
+            line-height: 1.3;
+        }
+        
+        .course-description {
+            font-size: 0.95rem;
+            color: #b3b3b3;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+        
+        .course-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: block;
+            padding: 14px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        
+        .btn-primary {
+            background: #e50914;
+            color: white;
+        }
+        
+        .btn-primary:active {
+            background: #c50812;
+            transform: scale(0.98);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+        
+        .btn-secondary:active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(0.98);
+        }
+        
+        @media (hover: hover) {
+            .btn-primary:hover {
+                background: #f40612;
+            }
+            
+            .btn-secondary:hover {
+                background: #fff;
+                color: #141414;
+            }
+        }
+        
+        .live-badge {
+            background: #ef4444;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .footer {
+            background: #000;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #808080;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .header {
+                padding: 12px 0;
+            }
+            
+            .header-content {
+                padding: 0 20px;
+            }
+            
+            .logo {
+                font-size: 0.85rem;
+                max-width: 90%;
+                word-break: break-word;
+            }
+            
+            .hero {
+                padding: 100px 0 40px;
+            }
+            
+            .hero h1 {
+                font-size: 1.75rem;
+                line-height: 1.2;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+                margin-bottom: 25px;
+            }
+            
+            .course-card {
+                width: 100%;
+            }
+            
+            .course-card:active {
+                transform: scale(0.98);
+            }
+            
+            .course-image-wrapper {
+                height: 200px;
+            }
+            
+            .course-content {
+                padding: 20px;
+            }
+            
+            .course-title {
+                font-size: 1.15rem;
+                line-height: 1.4;
+            }
+            
+            .course-description {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+            
+            .course-price {
+                font-size: 1.4rem;
+            }
+            
+            .btn {
+                padding: 14px 20px;
+                font-size: 0.95rem;
+                min-height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .course-options {
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 0.75rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <a href="#" class="logo">PREPARE-SE PARA PASSAR NA RESIDÊNCIA</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Cursos Online</h1>
+            <p>Capacitação profissional de excelência com conteúdo atualizado e baseado em evidências. Aprenda no seu ritmo com os melhores especialistas.</p>
+        </div>
+    </section>
+
+    <!-- Aulas Gravadas -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Cursos completos com Aulas Gravadas</h2>
+            
+            <div class="courses-grid">
+                <!-- Curso ENARE Enfermagem -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="https://static.wixstatic.com/media/685328_3da5694f6f2648ac87202cf2110a03e7~mv2.png" 
+                             alt="Curso Preparatório ENARE Enfermagem" 
+                             class="course-image">
+                        <div class="course-badge">Inscreva-se</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Curso Preparatório ENARE Enfermagem</h3>
+                        <p class="course-description">
+                            Prepare-se para o ENARE com conteúdo completo: 111 aulas + ebook + 2 apostilas. Material atualizado e focado na aprovação.
+                        </p>
+                        <div class="course-options">
+                            <a href="https://primusubcursos.hotmart.host/curso-preparatorio-enare-enfermagem" target="_blank" rel="noopener" class="btn btn-primary">
+                                📚 Curso Completo
+                            </a>
+                            <a href="https://hotmart.com/pt-br/marketplace/produtos/assinatura-basica-ebook-enare-enfermagem/H100550595A" target="_blank" rel="noopener" class="btn btn-secondary">
+                                📄 Apenas E-books
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso ENARE SUS-->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="https://static.wixstatic.com/media/685328_fe2045e4b8654135ac15666b0263e9f4~mv2.png" 
+                             alt="Curso Preparatório ENARE SUS" 
+                             class="course-image">
+                        <div class="course-badge">Cai em 90% das provas</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Curso Preparatório ENARE SUS</h3>
+                        <p class="course-description">
+                            Aprenda sobre o Sistema Único de Saúde com material completo: aulas + ebook + 2 apostilas. Conteúdo essencial para concursos.
+                        </p>
+                        <div class="course-options">
+                            <a href="https://hotmart.com/pt-br/marketplace/produtos/assinatura-ebook-sus-enare/W100982612P?off=g4gj8fis" target="_blank" rel="noopener" class="btn btn-primary">
+                                📚 Curso Completo
+                            </a>
+                            <a href="https://hotmart.com/pt-br/marketplace/produtos/hagsxd-assinatura-ebook-sus-enare-n227u/O100983010N?off=ddqle76e" target="_blank" rel="noopener" class="btn btn-secondary">
+                                📄 Apenas E-books
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso Preparatório ENARE Fisioterapia -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="https://static.wixstatic.com/media/685328_047536f7a37942a1b37c620687dd57a6~mv2.png" 
+                             alt="Curso Preparatório ENARE Fisioterapia" 
+                             class="course-image">
+                        <div class="course-badge">Quero passar!</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Curso Preparatório ENARE Fisioterapia</h3>
+                        <p class="course-description">
+                            Preparação completa para o ENARE para Fisioterapeutas, com videoaulas especializadas e material didático exclusivo.
+                        </p>
+                        <div class="course-price">R$ 579,00 em 12 vezes</div>
+                        <div class="course-options">
+                            <a href="https://hotmart.com/pt-br/marketplace/produtos/curso-fisioterapia-enare-do-neurofuncional-a-pediatria/D101902041N" target="_blank" rel="noopener" class="btn btn-primary">
+                                📚 Curso Completo
+                            </a>
+                            <a href="https://hotmart.com/pt-br/marketplace/produtos/assinatura-apostila-preparatoria-enare-fisioterapia/C101172135E?off=76yafs79" target="_blank" rel="noopener" class="btn btn-secondary">
+                                📄 Apenas Apostila
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso Preparatório ENARE Nutrição -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="https://static.wixstatic.com/media/685328_415644816e8e4de7a8ab075e94c20d6d~mv2.jpg" 
+                             alt="Curso Preparatório ENARE Nutrição" 
+                             class="course-image">
+                        <div class="course-badge">Nutrição</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Apostila Preparatória ENARE Nutrição Clínica</h3>
+                        <p class="course-description">
+                            Material completo e atualizado para o ENARE de Nutrição Clínica. Conteúdo focado e direto ao ponto.
+                        </p>
+                        <div class="course-options">
+                            <a href="https://hotmart.com/pt-br/marketplace/produtos/apostila-preparatoria-enare-nutricao-clinica/W101527057D" target="_blank" rel="noopener" class="btn btn-primary">
+                                📄 Adquirir Apostila
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrição - Online ao Vivo -->
+    <section class="section" style="background: #1a1a1a;">
+        <div class="container">
+            <h2 class="section-title">Nutrição - Online ao Vivo</h2>
+            
+            <div class="courses-grid">
+                <!-- Curso Nutrição Ao Vivo -->
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="https://static.wixstatic.com/media/685328_166b99dd2cc04003afb3410208ab87ba~mv2.jpg" 
+                             alt="Atualidades em Assistência Pré-Natal de Gestantes" 
+                             class="course-image">
+                        <div class="course-badge live-badge">🔴 AO VIVO</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Atualidades em Assistência Pré-Natal de Gestantes Baseada em Evidências Científicas</h3>
+                        <p class="course-description">
+                            Curso online ao vivo com as mais recentes atualizações em assistência pré-natal, focado em evidências científicas e práticas atuais.
+                        </p>
+                        <div class="course-price">R$ 50,00 para estudantes</div>
+                        <div class="course-options">
+                            <a href="https://pay.hotmart.com/A101966426F?off=93484grt&checkoutMode=10" target="_blank" rel="noopener" class="btn btn-primary">
+                                🎥 Inscrever-se Agora
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Primus UB - Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Previne comportamento de estilingue no iOS
+        let lastScrollTop = 0;
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            lastScrollTop = scrollTop;
+        }, { passive: true });
+
+        // Previne zoom no iOS em inputs
+        document.addEventListener('touchstart', function() {}, { passive: true });
+        
+        console.log('Primus UB - Catálogo carregado');
+    </script>
+</body>
+</html>
